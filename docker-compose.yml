@@ -1,0 +1,18 @@
+# Optional: a throw-away PostgreSQL for trying DB_DRIVER=pgsql locally.
+#   docker compose up -d
+# then in .env:  DB_DRIVER=pgsql  DB_HOST=127.0.0.1  DB_PORT=5432
+#                DB_NAME=smart_setter  DB_USER=smart_setter  DB_PASSWORD=smart_setter
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: smart_setter
+      POSTGRES_USER: smart_setter
+      POSTGRES_PASSWORD: smart_setter
+    ports:
+      - "5432:5432"
+    volumes:
+      - smart_setter_pg:/var/lib/postgresql/data
+
+volumes:
+  smart_setter_pg:

@@ -1,0 +1,11 @@
+# local configuration and data
+.env
+storage/*
+!storage/.gitkeep
+*.sqlite
+*.sqlite3
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  sqlite:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["8.1", "8.2", "8.3"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, fileinfo, mbstring
+      - name: Lint
+        run: find src public bin tests templates -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+      - name: Tests (SQLite)
+        run: php tests/run.php
+
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: smart_setter
+          POSTGRES_USER: smart_setter
+          POSTGRES_PASSWORD: smart_setter
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U smart_setter"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_pgsql, fileinfo, mbstring
+      - name: Tests (PostgreSQL)
+        env:
+          DB_DRIVER: pgsql
+          DB_HOST: 127.0.0.1
+          DB_PORT: "5432"
+          DB_NAME: smart_setter
+          DB_USER: smart_setter
+          DB_PASSWORD: smart_setter
+          DB_SSLMODE: disable
+        run: php tests/run.php
