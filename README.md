@@ -45,7 +45,7 @@ The schema in `smart_setter.sql` has:
 - **One table per course** (for example `cm404e`, `cm502e`, `it303e`, `it501e`) holding `QUESTIONS`, an optional `IMAGE`, the author's `NAME` and `USERNAME`, `SEM`, a level code in `BIT`, and a `Flag`.
 - **`coursetable`:** course code, course name and the level codes used.
 - **`files_curriculum` and `files_samplepaper`:** the uploaded PDFs, stored as `longblob` with their MIME type and course.
-- User and login tables for authentication.
+- **`log_table`:** user logins with a designation (role) and the course allotted to each user.
 
 ## Getting started
 
